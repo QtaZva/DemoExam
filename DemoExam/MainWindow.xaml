@@ -7,18 +7,25 @@
         mc:Ignorable="d"
         Title="Партнеры" Height="450" Width="800" Icon="/Resources/icon.ico">
     <Grid>
-        <ListView>
-            <ListViewItem>
-                <StackPanel Height="125" Width="785" Background="Aqua">
-                    <TextBlock Text="Партнер" FontSize="25"/>
-                    <TextBlock Text="Тип"/>
-                </StackPanel>
-            </ListViewItem>
-            <ListViewItem>
-                <StackPanel Height="125" Width="785" Background="Aqua"></StackPanel>
-            </ListViewItem>
-            
-        </ListView>
-        
+        <ListBox ItemsSource="{Binding Partners}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Gray" BorderThickness="0,0,0,1" Padding="10">
+                        <StackPanel Orientation="Vertical" Width="785">
+                            <DockPanel LastChildFill="True">
+                                <TextBlock Text="{Binding Type}" FontSize="23" Margin="0,0,20,0" DockPanel.Dock="Left"/>
+                                <TextBlock Text="{Binding CompanyName}" FontSize="23" DockPanel.Dock="Left"/>
+                                <TextBlock Text="{Binding Rating, StringFormat={}{0}%}" FontSize="23" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <TextBlock Text="{Binding DirectorName}" FontSize="16"/>
+                            <TextBlock Text="{Binding Phone}" FontSize="16"/>
+                            <TextBlock Text="Рейтинг: " FontSize="16">
+                                <Run Text="{Binding Rating}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
     </Grid>
 </Window>
