@@ -30,6 +30,8 @@ public class Partner : INotifyPropertyChanged
 
     public string DirectorName { get; set; }
     public string Phone { get; set; }
+    public string Inn { get; set; }
+    public string Email { get; set; }
 
     public event PropertyChangedEventHandler PropertyChanged;
     protected void OnPropertyChanged(string propertyName) =>

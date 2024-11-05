@@ -7,11 +7,15 @@
         mc:Ignorable="d"
         Title="Партнеры" Height="450" Width="800" Icon="/Resources/icon.ico">
     <Grid>
-        <ListBox ItemsSource="{Binding Partners}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+        <ListBox ItemsSource="{Binding Partners}" x:Name="ListBoxPartners" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Border BorderBrush="Gray" BorderThickness="0,0,0,1" Padding="10">
-                        <StackPanel Orientation="Vertical" Width="785">
+                        <StackPanel Orientation="Vertical" Width="750">
                             <DockPanel LastChildFill="True">
                                 <TextBlock Text="{Binding Type}" FontSize="23" Margin="0,0,20,0" DockPanel.Dock="Left"/>
                                 <TextBlock Text="{Binding CompanyName}" FontSize="23" DockPanel.Dock="Left"/>
@@ -27,5 +31,9 @@
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
+        <StackPanel Orientation="Horizontal" Grid.Row="1">
+            <Button Content="Добавить партнера" Height="25" Margin="10 0 10 0" Click="AddPartnerButton_Click"/>
+            <Button Content="Изменить партнера" Height="25" Margin="10 0 10 0" Click="EditPartnerButton_Click"/>
+        </StackPanel>
     </Grid>
 </Window>
