@@ -22,7 +22,7 @@ namespace DemoExam
         private void LoadPartners()
         {
             var options = new DbContextOptionsBuilder<ApplicationDbContext>()
-                .UseSqlite("Data Source=Partners.db") // Замените на путь к вашей базе данных
+                .UseSqlite("Data Source=Partners.db")
                 .Options;
 
             using (var context = new ApplicationDbContext(options))

@@ -24,13 +24,13 @@ namespace DemoExam.Windows
         public EditWindow(Partner partner = null)
         {
             InitializeComponent();
-            Partner = partner ?? new Partner(); // Если partner равен null, создаётся новый объект Partner
+            Partner = partner ?? new Partner();
             DataContext = this;
         }
 
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
-            DialogResult = true; // Закрывает окно и возвращает успех
+            DialogResult = true;
         }
 
         private void CancelButton_Click(object sender, RoutedEventArgs e)

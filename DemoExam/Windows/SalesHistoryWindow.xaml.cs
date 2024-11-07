@@ -17,7 +17,7 @@ namespace DemoExam.Windows
             DataContext = this;
 
             var options = new DbContextOptionsBuilder<ApplicationDbContext>()
-                .UseSqlite("Data Source=Partners.db") // Укажите путь к вашей базе данных
+                .UseSqlite("Data Source=Partners.db")
                 .Options;
 
             using (var context = new ApplicationDbContext(options))
