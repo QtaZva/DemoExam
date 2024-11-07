@@ -8,16 +8,17 @@ using System.Threading.Tasks;
 
 namespace DemoExam.Models
 {
-    internal class Sales
+    public class Sales
     {
         [Key]
         public int id { get; set; }
         public int amount { get; set; }
         public string sale_date { get; set; }
         [ForeignKey("product_id")]
-        public string product_id { get; set; }
+        public Product product { get; set; }
 
         [ForeignKey("PartnerId")]
-        public Employee partner_id { get; set; }
+        public int partner_id { get; set; }
+
     }
 }

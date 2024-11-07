@@ -35,7 +35,7 @@ namespace DemoExam
 
         private void AddPartnerButton_Click(object sender, RoutedEventArgs e)
         {
-            var addEditWindow = new AddEditWindow();
+            var addEditWindow = new EditWindow();
             if (addEditWindow.ShowDialog() == true)
             {
                 var options = new DbContextOptionsBuilder<ApplicationDbContext>()
@@ -60,7 +60,7 @@ namespace DemoExam
                 return;
             }
 
-            var addEditWindow = new AddEditWindow(selectedPartner);
+            var addEditWindow = new EditWindow(selectedPartner);
             if (addEditWindow.ShowDialog() == true)
             {
                 var options = new DbContextOptionsBuilder<ApplicationDbContext>()
@@ -74,6 +74,18 @@ namespace DemoExam
                     LoadPartners();
                 }
             }
+        }
+        private void ShowHistoryButton_Click(Object sender, RoutedEventArgs e)
+        {
+            var selectedPartner = (Partner)ListBoxPartners.SelectedItem;
+            if (selectedPartner == null)
+            {
+                MessageBox.Show("Пожалуйста, выберите партнера для просмотра истории сделок.");
+                return;
+            }
+
+            var historyWindow = new SalesHistoryWindow(selectedPartner);
+            historyWindow.ShowDialog();
         }
 
     }

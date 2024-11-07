@@ -15,13 +15,13 @@ using System.Windows.Shapes;
 namespace DemoExam.Windows
 {
     /// <summary>
-    /// Логика взаимодействия для AddEditWindow.xaml
+    /// Логика взаимодействия для EditWindow.xaml
     /// </summary>
-    public partial class AddEditWindow : Window
+    public partial class EditWindow : Window
     {
         public Partner Partner { get; set; }
 
-        public AddEditWindow(Partner partner = null)
+        public EditWindow(Partner partner = null)
         {
             InitializeComponent();
             Partner = partner ?? new Partner(); // Если partner равен null, создаётся новый объект Partner
